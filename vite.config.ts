@@ -11,7 +11,7 @@ import vueJsx from "@vitejs/plugin-vue-jsx";
 export default defineConfig({
   css: {
     preprocessorOptions: {
-      scss: {
+      sass: {
         api: "modern-compiler", // or 'modern'
       },
     },

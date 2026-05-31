@@ -1,7 +1,7 @@
 <template>
   <div style="width: 100vw; height: 100vh; background-color: #017be0; color: white">
     <VContainer class="mt-10">
-      <p style="font-size: 100px">:(</p>
+      <p style="font-size: 100px" class="default-font">:(</p>
       <p>{{ $t("404.p1") }}</p>
       <p>{{ $t("404.p2") }}</p>
       <br />
@@ -49,4 +49,8 @@ async function Initialize() {
 Initialize();
 </script>
 
-<style scoped></style>
+<style scoped>
+.default-font {
+  font-family: "Segoe UI";
+}
+</style>

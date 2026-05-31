@@ -110,8 +110,8 @@
                         parseInt(server.Version) < listInfo.totalInfo.Version
                       "
                       style="color: crimson"
-                      >({{ $t("dst.legacy") }})</span
-                    >
+                      >({{ $t("dst.legacy") }})
+                    </span>
                   </div>
                   <!-- 是否PVP -->
                   <div class="d-flex flex-wrap">
@@ -243,9 +243,9 @@
                   @click="ShowModInfo(server.Platform, mod)"
                   @click.right="(v: PointerEvent) => modRightClick(v, mod)"
                   >{{ mod.Name }}
-                  <span v-if="mod.CurrentVersion != mod.NewVersion" class="no-data-text">
+                  <!-- <span v-if="mod.CurrentVersion != mod.NewVersion" class="no-data-text">
                     ({{ $t("dst.legacy") }})
-                  </span>
+                  </span> -->
                 </VBtn>
               </template>
 
