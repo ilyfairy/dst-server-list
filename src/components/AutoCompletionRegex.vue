@@ -12,21 +12,12 @@
     density="compact"
     variant="outlined"
   >
-    <VMenu
-      activator="parent"
-      location="bottom"
-      v-model="data.showCompletion"
-      :close-on-content-click="false"
-    >
+    <VMenu activator="parent" location="bottom" v-model="data.showCompletion" :close-on-content-click="false">
       <!-- <v-row v-for="(item, index) in preOptionsComputed">
           <v-checkbox :label="item.toString()"> </v-checkbox>
         </v-row> -->
 
-      <VList
-        v-if="preOptionsComputed != null && preOptionsComputed.length > 0"
-        density="compact"
-        max-height="50vh"
-      >
+      <VList v-if="preOptionsComputed != null && preOptionsComputed.length > 0" density="compact" max-height="50vh">
         <VListItem
           v-for="item in preOptionsComputed.slice(0, 100)"
           :key="item.value"
@@ -136,23 +127,23 @@ const preOptionsComputed = computed(() => {
 
   //临时定义函数, 匹配开始部分的字符串
   function isStartWith(option: CustomOptionValue) {
-    return (
-      utils.StringStartWith(option.value, lastChunk) ||
-      utils.StringStartWith(option.text, lastChunk)
-    );
+    return utils.StringStartWith(option.value, lastChunk) || utils.StringStartWith(option.text, lastChunk);
   }
 
-  allOptions = allOptions.concat([]).toArray().sort((v, v2) => {
-    const a = isStartWith(v) ? 1 : -1;
-    const b = isStartWith(v2) ? 1 : -1;
+  allOptions = allOptions
+    .concat([])
+    .toArray()
+    .sort((v, v2) => {
+      const a = isStartWith(v) ? 1 : -1;
+      const b = isStartWith(v2) ? 1 : -1;
 
-    // //相同则排列在最后
-    // if (lastChunk == v.value) {
-    //   return 0;
-    // }
+      // //相同则排列在最后
+      // if (lastChunk == v.value) {
+      //   return 0;
+      // }
 
-    return b - a;
-  });
+      return b - a;
+    });
 
   return allOptions;
 });
@@ -199,9 +190,11 @@ function select(option?: CustomOptionValue) {
 
   //过滤掉单选值
   const preOptions = props.preOptions;
-  inputChunks = inputChunks.where(chunk => {
-    return !preOptions.any(opt => opt.isSingle && utils.StringCompare(chunk, opt.value));
-  }).toArray();
+  inputChunks = inputChunks
+    .where(chunk => {
+      return !preOptions.any(opt => opt.isSingle && utils.StringCompare(chunk, opt.value));
+    })
+    .toArray();
 
   //如果匹配最后一个,则删除最后一个,然后添加选择的输入
   const last = inputChunks.at(-1)!;
@@ -227,7 +220,10 @@ function select(option?: CustomOptionValue) {
 function tab() {
   let tabValue: string | null = null;
 
-  const inputs: string[] = props.modelValue.split(splitRegex).select(v => v.trim()).toArray(); // 使用自己的分割, 并且不过滤空块
+  const inputs: string[] = props.modelValue
+    .split(splitRegex)
+    .select(v => v.trim())
+    .toArray(); // 使用自己的分割, 并且不过滤空块
   const lastChunk = inputs.at(-1)!;
   const lastChunkTrim = lastChunk.trim(); // 最后一个输入块, 并且忽略空格
   const isEndSpace = props.modelValue.endsWith(" ") && lastChunkTrim != "";
@@ -245,7 +241,7 @@ function tab() {
       emit("update:modelValue", tabOption.value);
       return;
     }
-    
+
     tabValue = tabOption.value;
     if (tabValue == null || tabValue == "") {
       return;
@@ -321,4 +317,4 @@ watch(
 );
 </script>
 
-<style></style>
+<style lang="scss"></style>

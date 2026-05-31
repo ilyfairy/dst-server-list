@@ -1,13 +1,13 @@
 <template>
   <VNavigationDrawer
     :model-value="isShow"
-    @update:model-value="(v) => $emit('update:isShow', v)"
+    @update:model-value="v => $emit('update:isShow', v)"
     temporary
-    style="opacity: 0.9;"
-    >
+    style="opacity: 0.9"
+  >
     <!-- color="#FFFFFFE0" -->
 
-    <VList class="pa-1 pt-4" dense>
+    <VList class="pa-1 pt-4" density="compact">
       <VListItem :title="$t('home.about')">
         <template v-slot:prepend>
           <MainIcon>mdi-information-variant</MainIcon>
@@ -16,16 +16,9 @@
     </VList>
 
     <VList class="mt-2">
-      <VListItem
-        class="pa-5"
-        v-for="i in items"
-        :key="i.title"
-        :href="i.url"
-        target="_black"
-      >
+      <VListItem class="pa-5" v-for="i in items" :key="i.title" :href="i.url" target="_black">
         <template v-slot:prepend>
-          <MainIcon v-if="i.svg_icon != null" v-html="i.svg_icon">
-          </MainIcon>
+          <MainIcon v-if="i.svg_icon != null" v-html="i.svg_icon"> </MainIcon>
           <MainIcon v-else>{{ i.icon }}</MainIcon>
         </template>
         <VListItemTitle>{{ i.title }}</VListItemTitle>
@@ -36,15 +29,14 @@
 
 <script setup lang="ts">
 import i18n from "@/i18n";
-import icon from "/favicon.ico"
-
+import icon from "/favicon.ico";
 
 defineProps({
   isShow: Boolean,
 });
 defineEmits(["update:isShow"]);
 
-const items : {
+const items: {
   title: string;
   url: string;
   icon?: string;
@@ -65,6 +57,4 @@ const items : {
 ];
 </script>
 
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>

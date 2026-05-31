@@ -21,7 +21,7 @@ const emit = defineEmits<{
     :hide-details="true"
     density="compact"
     :color="color"
-    style="pointer-events: all; zoom: 80%;"
+    style="pointer-events: all; zoom: 80%"
     @update:model-value="
       v => {
         if (v === false) {
@@ -39,4 +39,4 @@ const emit = defineEmits<{
   ></VSwitch>
 </template>
 
-<style></style>
+<style lang="scss"></style>

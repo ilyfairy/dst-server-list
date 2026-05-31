@@ -1,6 +1,6 @@
 import i18n from "@/i18n";
-import { VDataTableServer } from "vuetify/components/VDataTable";
 import { Language } from "@/scripts/units";
+import type { DataTableHeader } from "vuetify";
 
 //语言列表
 export const languages: { key: Language; name: string }[] = [
@@ -19,7 +19,7 @@ export const languages: { key: Language; name: string }[] = [
 ];
 
 //数据表头
-export function GetDataTabHeader(): Exclude<VDataTableServer["headers"], undefined> {
+export function GetDataTabHeader(): DataTableHeader[] {
   return [
     {
       key: "Name",

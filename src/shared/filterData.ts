@@ -4,7 +4,8 @@ import { ListQueryParams } from "@/scripts/models";
 import webHash from "@/scripts/WebAttribute";
 import * as Names from "@/scripts/AttributeNames";
 
-let temp: ListQueryParams;
+type DefinedQueryField<TKey extends keyof ListQueryParams> = NonNullable<ListQueryParams[TKey]>;
+
 const query = ref<ListQueryParams>({}).value; // 列表查询参数
 
 //筛选的选项
@@ -23,52 +24,52 @@ const filter = reactive({
   season: {
     Value: [],
     IsExclude: false,
-  } as Exclude<Exclude<typeof temp.Season, null>, undefined>,
+  } as DefinedQueryField<"Season">,
 
   platformRaw: "",
   platform: {
     Value: [],
     IsExclude: false,
-  } as Exclude<Exclude<typeof temp.Platform, null>, undefined>,
+  } as DefinedQueryField<"Platform">,
 
   prefabRaw: "",
   prefab: {
     Value: null,
     IsExclude: false,
     IsRegex: true,
-  } as Exclude<Exclude<typeof temp.PlayerPrefab, null>, undefined>,
+  } as DefinedQueryField<"PlayerPrefab">,
 
   modeRaw: "",
   mode: {
     Value: [],
     IsExclude: false,
-  } as Exclude<Exclude<typeof temp.GameMode, null>, undefined>,
+  } as DefinedQueryField<"GameMode">,
 
   intentRaw: "",
   intent: {
     Value: [],
     IsExclude: false,
-  } as Exclude<Exclude<typeof temp.Intent, null>, undefined>,
+  } as DefinedQueryField<"Intent">,
 
   tagsRaw: "",
   tags: {
     Value: [],
     IsExclude: false,
-  } as Exclude<Exclude<typeof temp.Tags, null>, undefined>,
+  } as DefinedQueryField<"Tags">,
 
   modsNameRaw: "",
   modsName: {
     Value: null,
     IsExclude: false,
     IsRegex: true,
-  } as Exclude<Exclude<typeof temp.ModsName, null>, undefined>,
+  } as DefinedQueryField<"ModsName">,
 
   descriptionRaw: "",
   description: {
     Value: null,
     IsExclude: false,
     IsRegex: true,
-  } as Exclude<Exclude<typeof temp.Description, null>, undefined>,
+  } as DefinedQueryField<"Description">,
 });
 
 //监听

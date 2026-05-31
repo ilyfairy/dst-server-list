@@ -1,4 +1,2 @@
-@use "vuetify" with (
-  $body-font-family: var(--font-global),
-);
+@use "vuetify";
 @use "./mdi-icon-main.scss"; // 自定义的裁剪字体

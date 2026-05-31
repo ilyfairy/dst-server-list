@@ -8,11 +8,8 @@
 <script setup lang="ts">
 import { delay } from "@/scripts/utils";
 import { ref } from "vue";
-
 </script>
 
 <style lang="scss" scoped>
 $button-height: 333px;
-// @import "vuetify/_styles.scss";
-
 </style>

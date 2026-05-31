@@ -32,6 +32,8 @@ const isDisplay = ref(false);
 const chartsInfo = shallowRef<null | echarts.ECharts>(null);
 
 const option = computed(() => {
+  const historyItems = props.list ?? [];
+
   return {
     title: {
       text: i18n.global.t("home.history"),
@@ -66,7 +68,9 @@ const option = computed(() => {
       formatter: v => {
         // tooltip显示的文字内容
         const index = (v as any)[0].dataIndex; // 数据索引
-        const data = props.list![index];
+        const data = historyItems[index];
+        if (data == null) return "";
+
         let node = `${ToDateString(data.DateTime, DateType.Full)}`;
         node += `<br/>${i18n.global.t("dst.playerCount")}: ${data.PlayerCount}`;
         if (data.DaysInfo != null) {
@@ -84,8 +88,8 @@ const option = computed(() => {
     xAxis: {
       // x轴数据
       data:
-        props.list
-          ?.select(v => {
+        historyItems
+          .select(v => {
             let str = "";
             const date = ToDateString(new Date(v.DateTime), DateType.TimeMinute);
             const day = v.DaysInfo?.Day;
@@ -122,8 +126,8 @@ const option = computed(() => {
     series: [
       {
         data:
-          props.list
-            ?.select(v => {
+          historyItems
+            .select(v => {
               return v.PlayerCount;
             })
             .toArray() ?? [],
@@ -147,10 +151,10 @@ const option = computed(() => {
             x2: 1,
             y2: 0,
             colorStops:
-              props.list?.map((v, i) => {
+              historyItems.map((v, i) => {
                 // 彩色曲线
                 return {
-                  offset: i / props.list!.length ?? 0,
+                  offset: historyItems.length > 0 ? i / historyItems.length : 0,
                   color: ColorManager.PlayerCountColor(v.PlayerCount),
                 };
               }) ?? [],
@@ -186,10 +190,10 @@ onMounted(async () => {
   isDisplay.value = true;
   await nextTick(); // 确保让ui.clientWidth加载完毕
   chartsInfo.value = echarts.init(ui.value, theme.current.value.dark ? "dark" : "light");
-  while(!(ui.value?.clientWidth) || !(ui.value?.clientHeight)) {
-    if(isDisplay.value){
+  while (!ui.value?.clientWidth || !ui.value?.clientHeight) {
+    if (isDisplay.value) {
       await delay(50);
-    }else{
+    } else {
       return;
     }
   }
@@ -206,4 +210,4 @@ onUnmounted(() => {
 });
 </script>
 
-<style></style>
+<style lang="scss"></style>

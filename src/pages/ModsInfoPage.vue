@@ -1,13 +1,7 @@
 <template>
-  <div>
-    
-  </div>
+  <div></div>
 </template>
-  
-<script setup lang='ts'>
 
-</script>
-  
-<style>
+<script setup lang="ts"></script>
 
-</style>
+<style lang="scss"></style>

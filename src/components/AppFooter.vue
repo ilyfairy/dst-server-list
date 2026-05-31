@@ -35,7 +35,6 @@ import { useI18n } from "vue-i18n";
 const { locale } = useI18n();
 
 const dstInfo = useListInfoStore();
-
 </script>
 
 <style lang="scss" scoped>
@@ -66,4 +65,4 @@ a {
 }
 </style>
 
-<style></style>
+<style lang="scss"></style>

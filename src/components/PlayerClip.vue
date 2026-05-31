@@ -1,13 +1,12 @@
 <template>
-  <VChip link @click="openPlayerUrl()" style="margin: 2px;">
+  <VChip link @click="openPlayerUrl()" style="margin: 2px">
     <span>{{ player.Name }}</span>
   </VChip>
 </template>
 
 <script setup lang="ts">
-import { DstPlayer, Platform } from '@/scripts/models';
-import { OpenPlayerUrl } from '@/scripts/utils';
-
+import { DstPlayer, Platform } from "@/scripts/models";
+import { OpenPlayerUrl } from "@/scripts/utils";
 
 const props = defineProps<{
   platform: Platform | number | null;
@@ -19,4 +18,4 @@ function openPlayerUrl() {
 }
 </script>
 
-<style></style>
+<style lang="scss"></style>

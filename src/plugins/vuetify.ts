@@ -15,6 +15,7 @@ import dark from "@/themes/dark";
 import { useAppStore } from "@/store/app";
 import pinia from "@/store/index";
 import { VIcon } from "vuetify/components";
+import { aliases, mdi } from "vuetify/iconsets/mdi";
 
 const appStore = useAppStore(pinia);
 
@@ -27,6 +28,21 @@ if (localStorage.getItem("theme")?.toLowerCase() == "dark") {
 appStore.theme = loadTheme;
 
 export default createVuetify({
+  display: {
+    thresholds: {
+      md: 960,
+      lg: 1280,
+      xl: 1920,
+      xxl: 2560,
+    },
+  },
+  icons: {
+    defaultSet: "mdi",
+    aliases,
+    sets: {
+      mdi,
+    },
+  },
   theme: {
     defaultTheme: loadTheme,
     themes: {

@@ -27,7 +27,7 @@ const routers: RouteRecordRaw[] = [
     component: () => import("@/pages/NotFound.vue"),
   },
   {
-    path: "/:pathMatch(.*)", // 匹配任何其它路径
+    path: "/:pathMatch(.*)*", // 匹配任何其它路径
     redirect: "/＞﹏＜",
   },
 ];

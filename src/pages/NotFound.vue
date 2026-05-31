@@ -49,7 +49,7 @@ async function Initialize() {
 Initialize();
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .default-font {
   font-family: "Segoe UI";
 }

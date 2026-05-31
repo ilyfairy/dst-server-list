@@ -1,14 +1,14 @@
 <template>
   <VRow>
-    <template v-for="opt in options" :key="GetStringTranslateValue(opt)">
-    <VCheckbox
-      v-model="selected"
-      @update:model-value="$emit('update:modelValue', selected)"
-      :label="opt.toString()"
-      :value="opt.value"
-    >
-    </VCheckbox>
-  </template>
+    <template v-for="opt in options" :key="opt.value">
+      <VCheckbox
+        v-model="selected"
+        @update:model-value="$emit('update:modelValue', selected)"
+        :label="opt.toString()"
+        :value="opt.value"
+      >
+      </VCheckbox>
+    </template>
   </VRow>
 </template>
 
@@ -28,4 +28,4 @@ defineEmits<{
 }>();
 </script>
 
-<style></style>
+<style lang="scss"></style>

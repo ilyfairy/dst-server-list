@@ -44,15 +44,13 @@ const chars = {
   "mdi-link-variant": "\u{F0339}",
   "mdi-delete": "\u{F01B4}",
   "mdi-information-variant": "\u{F064E}",
-  "mdi-menu-left": "\u{F035E}",
-  "mdi-menu-right": "\u{F035F}",
 };
 let text = "";
 let css = "";
 
 for (const name in chars) {
   text += chars[name];
-  css += getCss(name, chars[name].codePointAt(0).toString(16).toUpperCase()) + '\n';
+  css += getCss(name, chars[name].codePointAt(0).toString(16).toUpperCase()) + "\n";
 }
 
 const fontmin = new Fontmin()

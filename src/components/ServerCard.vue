@@ -484,7 +484,7 @@ async function Update(forceUpdate: boolean = false) {
   }
 
   data.loading = true;
-  let indexer: typeof props.indexer | null = null;
+  let indexer: typeof props.indexer;
   let response: ServerDetailsResponse | null = null;
   let history: Promise<ServerHistoryResponse> | null = null;
 

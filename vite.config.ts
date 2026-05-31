@@ -3,27 +3,33 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import vuetify from "vite-plugin-vuetify";
 import VitePluginVueDevTools from "vite-plugin-vue-devtools";
-import path from "path";
-import legacy from "@vitejs/plugin-legacy";
 import vueJsx from "@vitejs/plugin-vue-jsx";
 
-// https://vitejs.dev/config/
+// https://vite.dev/config/
 export default defineConfig({
   css: {
     preprocessorOptions: {
-      sass: {
-        api: "modern-compiler", // or 'modern'
+      scss: {
+        quietDeps: true,
       },
     },
   },
   build: {
-    rollupOptions: {
+    outDir: "dist",
+    target: "baseline-widely-available",
+    minify: "oxc",
+    cssMinify: "lightningcss",
+    modulePreload: {
+      polyfill: true,
+    },
+    license: {
+      fileName: ".vite/licenses.md",
+    },
+    rolldownOptions: {
       output: {
-        dir: "dist",
         entryFileNames: "assets/[name].js",
         assetFileNames: "assets/[name].[ext]",
-        chunkFileNames: "assets/[name].[ext]",
-        manualChunks: () => "main.js",
+        chunkFileNames: "assets/[name].js",
       },
     },
     chunkSizeWarningLimit: 1536,
@@ -34,31 +40,6 @@ export default defineConfig({
   },
   plugins: [
     vueJsx(),
-    // legacy({
-    //   // 兼容旧浏览器
-    //   targets: ["defaults", "chrome 70"],
-    //   renderLegacyChunks: true,
-    //   additionalLegacyPolyfills: ["regenerator-runtime/runtime", "core-js/proposals/global-this"],
-    //   polyfills: [
-    //     "es.global-this",
-    //     "es.symbol",
-    //     "es.array.filter",
-    //     "es.promise",
-    //     "es.promise.finally",
-    //     "es/map",
-    //     "es/set",
-    //     "es.array.for-each",
-    //     "es.object.define-properties",
-    //     "es.object.define-property",
-    //     "es.object.get-own-property-descriptor",
-    //     "es.object.get-own-property-descriptors",
-    //     "es.object.keys",
-    //     "es.object.to-string",
-    //     "web.dom-collections.for-each",
-    //     "esnext.global-this",
-    //     "esnext.string.match-all",
-    //   ],
-    // }),
     vue(),
     vuetify({
       autoImport: true,
@@ -69,10 +50,10 @@ export default defineConfig({
     VitePluginVueDevTools(),
   ],
   resolve: {
+    tsconfigPaths: true,
     alias: {
       // 得设置@别名才能使用'@/store'这种路径
       "@": fileURLToPath(new URL("./src", import.meta.url)),
-      // "@": path.join(__dirname, "src"),
     },
   },
   envPrefix: [

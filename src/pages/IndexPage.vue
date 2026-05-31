@@ -23,7 +23,7 @@ import { useAlertStore } from "@/store/alert";
 import { useListInfoStore } from "@/store/listInfo";
 import { useMediaQueryStore } from "@/store/mediaQuery";
 import { useAppStore } from "@/store/app";
-import { VDataTableServer } from "vuetify/components";
+import type { DataTableHeader } from "vuetify";
 import "linqes";
 import Consts from "@/store/Consts";
 
@@ -73,7 +73,7 @@ const data = reactive({
 //表头
 const dynamicTabHeader = computed(() => {
   return GetDataTabHeader()
-    .where(v => {
+    .where((v: DataTableHeader) => {
       // 过滤headersEnable中的列
       const prop = (data.headersEnable as any)[v.key as any];
       if (prop == null) return true;
@@ -336,7 +336,7 @@ Initialize();
           :items-per-page-text="$t('home.itemsPerPage') + ':'"
           :items-per-page-options="[10, 20, 50, 100]"
           :items-length="listInfo.response?.TotalCount ?? 0"
-          :headers="dynamicTabHeader as (typeof VDataTableServer)['headers']"
+          :headers="dynamicTabHeader as DataTableHeader[]"
           :items="listInfo.response?.List"
           :no-data-text="$t('home.noData')"
           :loading="data.isLoading"
