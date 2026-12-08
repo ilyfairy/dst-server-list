@@ -49,6 +49,8 @@
     "description": "Description",
     "prefab": "Prefab",
     "modsName": "ModsName",
+    "minDays": "Min Days",
+    "maxDays": "Max Days",
     "dedicatedServer": "Dedicated",
     "latestVersion": "Latest Version",
     "noDescription": "[Not Description]",

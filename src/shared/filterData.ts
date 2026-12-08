@@ -20,6 +20,9 @@ const filter = reactive({
   isAllowNewPlayers: null as boolean | null, // 是否允许新玩家加入
   isPassword: null as boolean | null,
 
+  daysMin: null as number | null, // 最小天数(包含)
+  daysMax: null as number | null, // 最大天数(包含)
+
   seasonRaw: "",
   season: {
     Value: [],
@@ -160,6 +163,40 @@ watch(
     webHash.SetBoolean(Names.IsPassword, newValue);
   },
 );
+
+watch(
+  () => [filter.daysMin, filter.daysMax] as const,
+  ([min, max]) => {
+    const days = BuildDaysRange(min, max);
+    query.Days = days;
+    webHash.SetString(Names.Days, days);
+  },
+);
+
+/** 构建天数区间查询字符串, 如 "10-100", "10-", "-100" */
+export function BuildDaysRange(min: number | null, max: number | null): string | null {
+  if (min == null && max == null) return null;
+  if (min != null && max != null && min > max) [min, max] = [max, min];
+  return `${min ?? ""}-${max ?? ""}`;
+}
+
+/** 解析天数区间查询字符串 */
+export function ParseDaysRange(value: string | null): { min: number | null; max: number | null } {
+  const match = value?.match(/^\s*(\d+)?\s*-\s*(\d+)?\s*$/);
+  if (match == null) return { min: null, max: null };
+  return {
+    min: match[1] != null ? Number(match[1]) : null,
+    max: match[2] != null ? Number(match[2]) : null,
+  };
+}
+
+/** 将输入框的值转换为非负整数, 无效则为null */
+export function ToDaysValue(value: string | number | null | undefined): number | null {
+  if (value == null || value === "") return null;
+  const n = Math.floor(Number(value));
+  if (!Number.isFinite(n) || n < 0) return null;
+  return n;
+}
 
 // =================
 

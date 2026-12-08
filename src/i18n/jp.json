@@ -49,6 +49,8 @@
     "description": "説明",
     "prefab": "Prefab",
     "modsName": "ModsName",
+    "minDays": "最小日数",
+    "maxDays": "最大日数",
     "dedicatedServer": "専用サーバー",
     "latestVersion": "最新バージョン",
     "noDescription": "[説明なし]",

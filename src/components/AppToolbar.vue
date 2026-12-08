@@ -265,6 +265,37 @@
               </AutoCompletionRegex>
             </VCol>
           </VRow>
+          <VRow>
+            <!-- 天数范围 -->
+            <VCol cols="6" sm="3">
+              <VTextField
+                :label="$t('dst.minDays')"
+                :model-value="filter.daysMin"
+                @update:model-value="v => handles.daysHandle('min', v)"
+                type="number"
+                min="0"
+                :clearable="true"
+                :hide-details="true"
+                density="compact"
+                variant="outlined"
+              >
+              </VTextField>
+            </VCol>
+            <VCol cols="6" sm="3">
+              <VTextField
+                :label="$t('dst.maxDays')"
+                :model-value="filter.daysMax"
+                @update:model-value="v => handles.daysHandle('max', v)"
+                type="number"
+                min="0"
+                :clearable="true"
+                :hide-details="true"
+                density="compact"
+                variant="outlined"
+              >
+              </VTextField>
+            </VCol>
+          </VRow>
         </VContainer>
       </div>
     </VExpandTransition>
@@ -288,7 +319,7 @@ import { LockToken, CustomOptionValue, EscapeRegex } from "@/scripts/utils";
 import ASwitch from "./ASwitch.vue";
 import webHash from "@/scripts/WebAttribute";
 import * as Names from "@/scripts/AttributeNames";
-import { filter, query } from "@/shared/filterData";
+import { filter, query, ParseDaysRange, ToDaysValue } from "@/shared/filterData";
 import AppSettings from "@/components/AppSettings.vue";
 import { useListInfoStore } from "@/store/listInfo";
 import { useMediaQueryStore } from "@/store/mediaQuery";
@@ -447,6 +478,17 @@ const handles = {
     webHash.SetString(Names.Description, newValue);
     DelayFetch();
   },
+  daysHandle(type: "min" | "max", v: string | number | null) {
+    const value = ToDaysValue(v);
+    if (type == "min") {
+      if (filter.daysMin == value) return;
+      filter.daysMin = value;
+    } else {
+      if (filter.daysMax == value) return;
+      filter.daysMax = value;
+    }
+    DelayFetch();
+  },
 };
 
 //构建一个翻译值
@@ -549,6 +591,10 @@ function ResetFilter() {
   filter.natType = null;
   filter.isPassword = null;
 
+  // 天数范围
+  filter.daysMin = null;
+  filter.daysMax = null;
+
   // 其它类型
   filter.seasonRaw = "";
   filter.season.Value = [];
@@ -624,6 +670,10 @@ async function Initialize() {
   filter.isAllowNewPlayers = webHash.GetBoolean(Names.IsAllowNewPlayers);
   filter.natType = webHash.GetBoolean(Names.Nat);
   filter.isPassword = webHash.GetBoolean(Names.IsPassword);
+
+  const days = ParseDaysRange(webHash.GetString(Names.Days));
+  filter.daysMin = days.min;
+  filter.daysMax = days.max;
 
   filter.seasonRaw = GetPyString(Names.Season);
   filter.platformRaw = GetPyString(Names.Platform);

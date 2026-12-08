@@ -18,3 +18,4 @@ export const IsFriendsOnly = "FriendsOnly";
 export const IsServerPaused = "ServerPaused";
 export const IsAllowNewPlayers = "AllowNewPlayers";
 export const IsPassword = "IsPassword";
+export const Days = "Days";
