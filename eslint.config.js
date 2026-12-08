@@ -29,7 +29,8 @@ export default tseslint.config(
       "no-undef": "off",
       "@typescript-eslint/no-explicit-any": "off",
       "@typescript-eslint/no-unused-vars": "off",
-      "vue/no-v-text-v-html-on-component": ["error", { allow: ["v-icon", "MainIcon"] }],
+      // m3e 是 Web Components, slot="..." 是原生的插槽属性, 不是 Vue 2 废弃的写法
+      "vue/no-deprecated-slot-attribute": "off",
     },
   },
   eslintConfigPrettier,

@@ -1,0 +1,414 @@
+/*
+ * 全站 Material 3 样式基础. 颜色 token (--md-sys-color-*) 由 m3e-theme 按种子色生成并定义在 html 上,
+ * 这里补上字号, 圆角, 阴影和动效 token (取 M3 规范值, 和 m3e 组件内部的默认值一致), 以及页面通用的布局类
+ */
+:root {
+  --md-ref-typeface-plain:
+    "Google Sans Flex", "Google Sans Text", "Google Sans", Roboto, system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --md-ref-typeface-brand:
+    "Google Sans Flex", "Google Sans Display", "Google Sans", Roboto, system-ui, -apple-system, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --md-ref-typeface-mono: "Cascadia Mono", "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+
+  /* 字号 (M3 type scale) */
+  --md-sys-typescale-display-small-font-size: 2.25rem;
+  --md-sys-typescale-display-small-line-height: 2.75rem;
+  --md-sys-typescale-headline-large-font-size: 2rem;
+  --md-sys-typescale-headline-large-line-height: 2.5rem;
+  --md-sys-typescale-headline-medium-font-size: 1.75rem;
+  --md-sys-typescale-headline-medium-line-height: 2.25rem;
+  --md-sys-typescale-headline-small-font-size: 1.5rem;
+  --md-sys-typescale-headline-small-line-height: 2rem;
+  --md-sys-typescale-title-large-font-size: 1.375rem;
+  --md-sys-typescale-title-large-line-height: 1.75rem;
+  --md-sys-typescale-title-medium-font-size: 1rem;
+  --md-sys-typescale-title-medium-line-height: 1.5rem;
+  --md-sys-typescale-title-small-font-size: 0.875rem;
+  --md-sys-typescale-title-small-line-height: 1.25rem;
+  --md-sys-typescale-body-large-font-size: 1rem;
+  --md-sys-typescale-body-large-line-height: 1.5rem;
+  --md-sys-typescale-body-medium-font-size: 0.875rem;
+  --md-sys-typescale-body-medium-line-height: 1.25rem;
+  --md-sys-typescale-body-small-font-size: 0.75rem;
+  --md-sys-typescale-body-small-line-height: 1rem;
+  --md-sys-typescale-label-large-font-size: 0.875rem;
+  --md-sys-typescale-label-large-line-height: 1.25rem;
+  --md-sys-typescale-label-medium-font-size: 0.75rem;
+  --md-sys-typescale-label-medium-line-height: 1rem;
+  --md-sys-typescale-label-small-font-size: 0.6875rem;
+  --md-sys-typescale-label-small-line-height: 1rem;
+
+  /* 圆角 */
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-large-increased: 32px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* 阴影 (M3 elevation level 1~3) */
+  --md-sys-elevation-level1: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --md-sys-elevation-level2: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --md-sys-elevation-level3: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+
+  --m3-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  /* M3 没有成功和警告色, 按同样的色调规则取一组绿色和黄色 */
+  --app-success: #2b6a46;
+  --app-on-success: #ffffff;
+  --app-success-container: #b1f1c4;
+  --app-on-success-container: #0f5131;
+  --app-warning: #745b0c;
+  --app-on-warning: #ffffff;
+  --app-warning-container: #ffe08c;
+  --app-on-warning-container: #584400;
+
+  /* 旧样式里的颜色变量, 对应到 M3 颜色角色 */
+  --app-primary: var(--md-sys-color-primary);
+  --app-primary-soft: var(--md-sys-color-secondary-container);
+  --app-bg: var(--md-sys-color-surface);
+  --app-surface: var(--md-sys-color-surface-container-low);
+  --app-surface-2: var(--md-sys-color-surface-container);
+  --app-border: var(--md-sys-color-outline-variant);
+  --app-border-strong: var(--md-sys-color-outline);
+  --app-text: var(--md-sys-color-on-surface);
+  --app-text-2: var(--md-sys-color-on-surface-variant);
+  --app-muted: var(--md-sys-color-on-surface-variant);
+  --app-error: var(--md-sys-color-error);
+  --app-mono: var(--md-ref-typeface-mono);
+}
+
+/* 深色: html[data-scheme] 由 theme.ts 按设置 (跟随系统, 浅色, 深色) 维护 */
+:root[data-scheme="dark"] {
+  --md-sys-elevation-level1: 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 1px 3px 1px rgb(0 0 0 / 0.3);
+  --md-sys-elevation-level2: 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 2px 6px 2px rgb(0 0 0 / 0.3);
+  --md-sys-elevation-level3: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 4px 8px 3px rgb(0 0 0 / 0.3);
+  --app-success: #96d5a9;
+  --app-on-success: #00391d;
+  --app-success-container: #0f5131;
+  --app-on-success-container: #b1f1c4;
+  --app-warning: #e5c36c;
+  --app-on-warning: #3d2f00;
+  --app-warning-container: #584400;
+  --app-on-warning-container: #ffe08c;
+}
+
+/*
+ * 动效: 自己写的过渡用和 m3e 同一套 Expressive 曲线. 写在 html 上而不是 :root, 主题生成的同名 token
+ * (支持 linear() 时按弹簧采样) 也在 html 上且排在后面, 会覆盖这里的近似值
+ */
+html {
+  color-scheme: light dark;
+  --md-sys-motion-spring-fast-spatial: 350ms cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --md-sys-motion-spring-default-spatial: 500ms cubic-bezier(0.38, 1.21, 0.22, 1);
+  --md-sys-motion-spring-fast-effects: 150ms cubic-bezier(0.31, 0.94, 0.34, 1);
+  --md-sys-motion-spring-default-effects: 200ms cubic-bezier(0.34, 0.8, 0.34, 1);
+}
+
+/*
+ * 关掉双击放大 (双指缩放仍可用): 手机上快速连点按钮时, 第二下不会被当成双击手势吞掉.
+ * touch-action 不继承, 隔着滚动容器时根元素的设置管不到里面, 所以给所有元素设置; :where() 优先级为 0, 组件自己的值优先
+ */
+:where(*) {
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-ref-typeface-plain);
+  /* 管理页信息密度高, 正文用 body-medium (主题默认是 body-large, 主题样式排在后面, 所以要 important) */
+  font-size: var(--md-sys-typescale-body-medium-font-size) !important;
+  line-height: var(--md-sys-typescale-body-medium-line-height) !important;
+  letter-spacing: 0.0156rem !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+m3e-theme {
+  display: contents;
+}
+
+a {
+  color: var(--md-sys-color-primary);
+  text-underline-offset: 2px;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--md-ref-typeface-mono);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent);
+}
+
+/* 自己画的控件 (不是 m3e 组件) 的焦点框 */
+:focus-visible {
+  outline: 2px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+
+/* ===== 通用排版类 ===== */
+.m3-title-large {
+  font: 400 var(--md-sys-typescale-title-large-font-size) / var(--md-sys-typescale-title-large-line-height)
+    var(--md-ref-typeface-brand);
+}
+.m3-title-medium {
+  font: 500 var(--md-sys-typescale-title-medium-font-size) / var(--md-sys-typescale-title-medium-line-height)
+    var(--md-ref-typeface-plain);
+  letter-spacing: 0.009rem;
+}
+.m3-title-small {
+  font: 500 var(--md-sys-typescale-title-small-font-size) / var(--md-sys-typescale-title-small-line-height)
+    var(--md-ref-typeface-plain);
+  letter-spacing: 0.006rem;
+}
+.m3-body-large {
+  font: 400 var(--md-sys-typescale-body-large-font-size) / var(--md-sys-typescale-body-large-line-height)
+    var(--md-ref-typeface-plain);
+}
+.m3-body-medium {
+  font: 400 var(--md-sys-typescale-body-medium-font-size) / var(--md-sys-typescale-body-medium-line-height)
+    var(--md-ref-typeface-plain);
+}
+.m3-body-small {
+  font: 400 var(--md-sys-typescale-body-small-font-size) / var(--md-sys-typescale-body-small-line-height)
+    var(--md-ref-typeface-plain);
+  letter-spacing: 0.025rem;
+}
+.m3-label-large {
+  font: 500 var(--md-sys-typescale-label-large-font-size) / var(--md-sys-typescale-label-large-line-height)
+    var(--md-ref-typeface-plain);
+  letter-spacing: 0.006rem;
+}
+.m3-label-medium {
+  font: 500 var(--md-sys-typescale-label-medium-font-size) / var(--md-sys-typescale-label-medium-line-height)
+    var(--md-ref-typeface-plain);
+  letter-spacing: 0.031rem;
+}
+.m3-label-small {
+  font: 500 var(--md-sys-typescale-label-small-font-size) / var(--md-sys-typescale-label-small-line-height)
+    var(--md-ref-typeface-plain);
+  letter-spacing: 0.031rem;
+}
+.muted {
+  color: var(--md-sys-color-on-surface-variant);
+}
+.mono {
+  font-family: var(--md-ref-typeface-mono);
+}
+
+/* 横排和竖排, 取代 NSpace */
+.m3-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.m3-row.nowrap {
+  flex-wrap: nowrap;
+}
+.m3-row.end {
+  justify-content: flex-end;
+}
+.m3-row.between {
+  justify-content: space-between;
+}
+.m3-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.m3-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 滚动条: 细, 用主题的中性色 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--md-sys-color-on-surface) 24%, transparent) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ===== 全局提示 (snackbar 是动态创建的, 不在组件的 scoped 样式里) ===== */
+.m-snackbar {
+  --m3e-snackbar-max-width: min(560px, calc(100vw - 32px));
+}
+.m-snackbar m3e-icon {
+  --m3e-icon-size: 20px;
+  margin-inline-end: 12px;
+  vertical-align: -5px;
+  color: var(--md-sys-color-inverse-primary);
+}
+.m-snackbar.success m3e-icon {
+  color: var(--app-success-container);
+}
+.m-snackbar.warning m3e-icon {
+  color: var(--app-warning-container);
+}
+.m-snackbar.error m3e-icon {
+  color: var(--md-sys-color-error-container);
+}
+
+/* ===== 分段列表 (M3E segmented list): 一组段落, 段之间留 2px 缝, 整组外圆角大, 段内圆角小 ===== */
+/* 分段 (设置行) 的底色: 浅色时是白色, 放在带色的内容面板上; 深色时比面板亮一级 */
+:root {
+  --m3-segment-bg: var(--md-sys-color-surface-container-lowest);
+}
+:root[data-scheme="dark"] {
+  --m3-segment-bg: var(--md-sys-color-surface-container-high);
+}
+.m3-group,
+.m-form:not(.m-form--stacked) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  overflow: clip;
+  min-width: 0;
+}
+.m3-group > .m-form:not(.m-form--stacked) {
+  display: contents;
+}
+.m3-group > :not(.m-form):not(.m3-bare),
+.m-form:not(.m-form--stacked) .m-form-item {
+  background: var(--m3-segment-bg);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+.m3-group > :not(.m-form):not(.m3-bare):not(.m3-flush):not(.m-data-table) {
+  padding: 16px 20px;
+}
+.m3-group > .m-data-table .scroll {
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  box-shadow: none;
+  background: var(--m3-segment-bg);
+}
+.m3-group > .m-data-table .pager {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--m3-segment-bg);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  margin-top: 2px;
+}
+
+/* 标签在上的表单 (对话框, 窄面板) */
+.m-form.m-form--stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.m-form.m-form--stacked .m-form-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 0;
+  padding: 0;
+}
+.m-form.m-form--stacked .m-form-item .text {
+  flex: none;
+}
+.m-form.m-form--stacked .m-form-item .control {
+  justify-content: flex-start;
+}
+.m-form.m-form--stacked .m-form-item .label {
+  font: 500 var(--md-sys-typescale-label-large-font-size) / var(--md-sys-typescale-label-large-line-height)
+    var(--md-ref-typeface-plain);
+}
+
+/* ===== 通用容器 ===== */
+/* 独立的卡片 (不在 Section 分段列表里的块, 例如概览页的统计卡, 列表里的条目) */
+.m3-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 16px 20px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+}
+.m3-card.outlined {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+}
+.m3-card.interactive {
+  cursor: pointer;
+  transition: background-color var(--md-sys-motion-spring-fast-effects);
+}
+.m3-card.interactive:hover {
+  background: var(--md-sys-color-surface-container);
+}
+/* 筛选条, 页面顶部的一排控件 */
+.m3-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+/* 提示块: 说明, 警告, 错误 */
+.m3-note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 16px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.m3-note.warning {
+  background: var(--app-warning-container);
+  color: var(--app-on-warning-container);
+}
+.m3-note.error {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+.m3-note.success {
+  background: var(--app-success-container);
+  color: var(--app-on-success-container);
+}
+/* 统计数字 */
+.m3-stat-value {
+  font: 400 var(--md-sys-typescale-headline-medium-font-size) / var(--md-sys-typescale-headline-medium-line-height)
+    var(--md-ref-typeface-brand);
+  font-variant-numeric: tabular-nums;
+}
+.m3-stat-label {
+  color: var(--md-sys-color-on-surface-variant);
+  font: 500 var(--md-sys-typescale-label-large-font-size) / var(--md-sys-typescale-label-large-line-height)
+    var(--md-ref-typeface-plain);
+}
+
+/* ===== 表单框里的原生输入 ===== */
+/* 焦点由 m3e-form-field 自己画, 原生输入不再画焦点框; 占位文字用次要文字色 */
+m3e-form-field :is(input, textarea),
+m3e-form-field :is(input, textarea):focus-visible {
+  outline: none;
+}
+/* 输入的内容用主文字色 (m3e 默认是次要文字色), 占位文字更淡, 两者才能区分开. 输入框用大圆角加浅色底 */
+m3e-form-field {
+  --m3e-form-field-color: var(--md-sys-color-on-surface);
+  --m3e-outlined-form-field-container-shape: var(--md-sys-shape-corner-large);
+  --m3e-form-field-container-shape: var(--md-sys-shape-corner-large);
+  /* 描边框里垫一层浅色底, 由 m3eFixes.ts 画在描边同一个框里 */
+  --app-form-field-fill: color-mix(in srgb, var(--md-sys-color-secondary-container) 35%, transparent);
+  --m3e-form-field-outline-color: var(--md-sys-color-outline-variant);
+  --m3e-form-field-hover-outline-color: var(--md-sys-color-outline);
+}
+/* m3e 往文档里注册了同样优先级的规则 (占位文字用 currentColor), 排在后面, 这里加 html 提高一级 */
+html m3e-form-field :is(input, textarea)::placeholder {
+  color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 72%, transparent);
+  opacity: 1;
+}

@@ -1,19 +1,17 @@
-// import "core-js";
 import { createApp } from "vue";
+import "./ui/m3e";
+import "./ui/styles.css";
+import "./styles/app.css";
+import { installTheme } from "./ui/theme";
+import { initLocale } from "./i18n";
+import { installTooltip } from "./shared/tooltip";
+import { router } from "./router";
 import App from "./App.vue";
-import vuetify from "./plugins/vuetify";
-import { loadFonts } from "./plugins/webfontloader";
-import router from "./plugins/router";
-import i18n from "./i18n";
-import pinia from './store/index';
-import "linqes";
 
-loadFonts();
+installTheme();
+installTooltip();
 
-const app = createApp(App)
-  .use(pinia)
-  .use(vuetify)
-  .use(router)
-  .use(i18n);
+// 非中文用户先等语言包下载完, 避免界面先显示中文再切换
+await initLocale();
 
-app.mount("#app");
+createApp(App).use(router).mount("#app");

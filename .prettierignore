@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+dist
+public
+# scripts/gen-icons.mjs 生成的文件
+src/ui/icons.ts
+src/ui/svgPaths.ts
+# scripts/gen-worldgen.mjs 生成的文件
+src/i18n/worldgen/*.json

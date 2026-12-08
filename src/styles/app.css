@@ -1,0 +1,192 @@
+/* 饥荒的表情字符在私有区 U+F0000-F002F. 限定字符范围后, 只有页面里出现这些字符时浏览器才下载字体 */
+@font-face {
+  font-family: "DstEmoji";
+  src: url("/fonts/dst_emoji.woff2") format("woff2");
+  unicode-range: U+F0000-F002F;
+  font-display: swap;
+}
+/* 英文和数字用 Torus (只含拉丁字符的子集, 24KB), 中文仍用系统字体 */
+@font-face {
+  font-family: "Torus";
+  src: url("/fonts/torus-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC, U+2122;
+  font-display: swap;
+}
+
+/*
+ * 一直给滚动条留出位置: 打开对话框锁住滚动, 或者服务器页打开详情改成列表自己滚动时,
+ * 网页的滚动条会消失, 不留位置的话内容会变宽一下 (跳动). 留出的位置是外框的底色
+ */
+html {
+  scrollbar-gutter: stable;
+  background: var(--md-sys-color-surface-container);
+}
+
+:root {
+  --md-ref-typeface-plain:
+    "DstEmoji", "Torus", -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei",
+    "Noto Sans SC", system-ui, sans-serif;
+  --md-ref-typeface-brand:
+    "DstEmoji", "Torus", -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei",
+    "Noto Sans SC", system-ui, sans-serif;
+}
+
+/*
+ * 列表面板的底色: 浅色时用纯白 (表格文字对比度最高, 看着清楚), 深色时比外框亮一级.
+ * 放在白底上的卡片 (手机列表) 用浅灰, 否则看不出边界
+ */
+:root {
+  --app-list-bg: var(--md-sys-color-surface-container-lowest);
+  --app-card-on-list: var(--md-sys-color-surface-container-low);
+}
+:root[data-scheme="dark"] {
+  --app-list-bg: var(--md-sys-color-surface-container-low);
+  --app-card-on-list: var(--md-sys-color-surface-container-high);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 4px 8px;
+  color: var(--md-sys-color-on-surface-variant);
+  font: 500 var(--md-sys-typescale-title-small-font-size) / var(--md-sys-typescale-title-small-line-height)
+    var(--md-ref-typeface-plain);
+}
+.section-title .count {
+  color: var(--md-sys-color-outline);
+  font-weight: 400;
+}
+
+/* ===== 列表页通用 (服务器页, 模组页); 列表面板是 inline-size 容器 ===== */
+.pane.list-pane {
+  container-type: inline-size;
+  background: var(--app-list-bg);
+}
+.list-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px 16px;
+}
+.list-inner > .page-head {
+  margin-bottom: 14px;
+}
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 380px;
+  max-width: 520px;
+}
+.summary-skeleton {
+  margin-top: 6px;
+}
+/* 请求时列表保留旧数据并变淡, 上方是进度条; 进度条占好高度, 出现时页面不跳 */
+.progress-slot {
+  height: 3px;
+}
+/* 变淡用一层半透明背景色盖住, 不直接改列表的 opacity:
+   列表 opacity 在 1 和非 1 之间切换时, 整个列表要重新分层并重绘, 翻页多了内存涨得明显 */
+.busy {
+  position: relative;
+}
+.busy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--app-list-bg);
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-spring-default-effects);
+}
+@starting-style {
+  .busy::after {
+    opacity: 0;
+  }
+}
+.list-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 8px 8px 14px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+.list-error .m-button {
+  margin-inline-start: auto;
+}
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+}
+@container (max-width: 640px) {
+  .list-inner {
+    padding: 12px 12px 16px;
+  }
+  .search-row {
+    flex-basis: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  .list-inner > .page-head > div:first-child {
+    min-width: 0;
+  }
+  .pager {
+    justify-content: center;
+  }
+}
+
+/* ===== 气泡提示 (shared/tooltip.ts) ===== */
+.app-tip {
+  position: fixed;
+  z-index: 10000;
+  top: 0;
+  left: 0;
+  max-width: 260px;
+  padding: 5px 9px;
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  font: 500 var(--md-sys-typescale-body-small-font-size) / var(--md-sys-typescale-body-small-line-height)
+    var(--md-ref-typeface-plain);
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 90ms linear,
+    transform 120ms var(--m3-ease-emphasized);
+}
+.app-tip[data-show] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+/* 小三角指向图标 */
+.app-tip::after {
+  content: "";
+  position: absolute;
+  left: var(--arrow-x, 50%);
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+.app-tip[data-side="above"]::after {
+  bottom: -4px;
+}
+.app-tip[data-side="below"]::after {
+  top: -4px;
+}
