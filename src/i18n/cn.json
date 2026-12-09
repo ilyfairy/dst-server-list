@@ -80,7 +80,7 @@
   "servers": {
     "title": "服务器",
     "summary": "{0} 个服务器 · {1} 名玩家在线",
-    "updated": "{0}更新",
+    "version": "最新版本 {0}",
     "searchServer": "搜索服务器名",
     "searchPlayer": "搜索玩家名",
     "byServer": "服务器",
@@ -141,7 +141,7 @@
     "tags": "标签",
     "mods": "模组",
     "shards": "世界层级",
-    "history": "人数变化",
+    "history": "历史",
     "historyRange": "最近 24 小时",
     "noPlayers": "现在没有玩家",
     "noMods": "没有启用模组",

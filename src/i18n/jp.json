@@ -80,7 +80,7 @@
   "servers": {
     "title": "サーバー",
     "summary": "{0} サーバー · {1} 人がオンライン",
-    "updated": "{0}に更新",
+    "version": "最新バージョン {0}",
     "searchServer": "サーバー名で検索",
     "searchPlayer": "プレイヤー名で検索",
     "byServer": "サーバー",
@@ -141,7 +141,7 @@
     "tags": "タグ",
     "mods": "MOD",
     "shards": "シャード",
-    "history": "人数の推移",
+    "history": "履歴",
     "historyRange": "直近 24 時間",
     "noPlayers": "現在プレイヤーはいません",
     "noMods": "MOD は使われていません",

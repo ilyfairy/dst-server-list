@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { useRoute, useRouter, type LocationQuery } from "vue-router";
 import { MButton, MEmpty, MIcon, MIconButton, MPagination, MProgress, MSegmented, MSkeleton, message } from "@/ui";
 import FilterBar from "@/components/filters/FilterBar.vue";
@@ -13,7 +13,7 @@ import { t, tGame } from "@/i18n";
 import { filter, toQuery } from "@/shared/filter";
 import { filterToQuery, queryToFilter, sameQuery } from "@/shared/urlState";
 import { fetchDetail, fetchHistory, fetchList, fetchListDebounced, isAbort, list } from "@/shared/serverList";
-import { formatNumber, timeAgo } from "@/shared/format";
+import { formatNumber } from "@/shared/format";
 import { addRecent } from "@/shared/recent";
 import { filterOptions, loadFilterOptions } from "@/shared/filterOptions";
 
@@ -76,11 +76,7 @@ const searchModes = computed(() => [
   { label: t("servers.byPlayer"), value: true },
 ]);
 const summary = computed(() => t("servers.summary", formatNumber(list.serverCount), formatNumber(list.playerCount)));
-// "x 秒前更新" 每 5 秒刷新一次
-const now = ref(Date.now());
-const clock = window.setInterval(() => (now.value = Date.now()), 5000);
-onUnmounted(() => window.clearInterval(clock));
-const updated = computed(() => t("servers.updated", timeAgo((now.value - list.updatedAt) / 1000)));
+const version = computed(() => (list.latestVersion ? t("servers.version", list.latestVersion) : ""));
 
 // 标签和角色的选项: 后台加载一次, 按使用次数排序
 loadFilterOptions();
@@ -185,7 +181,9 @@ function applyFromDetail(fn: () => void) {
       <header class="page-head">
         <div>
           <h1>{{ t("servers.title") }}</h1>
-          <p v-if="list.serverCount" class="tabular">{{ summary }} · {{ updated }}</p>
+          <p v-if="list.serverCount" class="tabular">
+            {{ summary }}<template v-if="version"> · {{ version }}</template>
+          </p>
           <div v-else class="summary-skeleton"><MSkeleton text width="260px" /></div>
         </div>
         <div class="search-row">

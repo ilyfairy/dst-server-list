@@ -80,7 +80,7 @@
   "servers": {
     "title": "Servers",
     "summary": "{0} servers · {1} players online",
-    "updated": "updated {0}",
+    "version": "latest version {0}",
     "searchServer": "Search server name",
     "searchPlayer": "Search player name",
     "byServer": "Server",
@@ -141,7 +141,7 @@
     "tags": "Tags",
     "mods": "Mods",
     "shards": "Shards",
-    "history": "Player count",
+    "history": "History",
     "historyRange": "Last 24 hours",
     "noPlayers": "No players right now",
     "noMods": "No mods enabled",

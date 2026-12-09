@@ -18,8 +18,6 @@ export const list = reactive({
   serverCount: 0,
   playerCount: 0,
   latestVersion: null as number | null,
-  /** 后端最后一次从大厅拉取列表的时间 */
-  updatedAt: 0,
 });
 
 let listController: AbortController | null = null;
@@ -47,7 +45,6 @@ export async function fetchList() {
     list.total = result.TotalCount;
     // 页码超出时后端返回最后一页
     if (result.PageIndex + 1 !== list.page && result.TotalCount > 0) list.page = result.PageIndex + 1;
-    list.updatedAt = Date.parse(result.LastUpdate) || Date.now();
     if (total) {
       list.serverCount = total.Servers;
       list.playerCount = total.Connections;
