@@ -126,9 +126,10 @@ defineExpose({ close: () => (show.value = false) });
   min-width: 220px;
   max-width: calc(100vw - 48px);
 }
+/* 下边距不能再小: 按钮有看不见的 48px 触控区域, 超出面板的内边距会让面板出现滚动条 */
 .panel-foot {
   display: flex;
   justify-content: flex-end;
-  margin: -4px -8px -8px;
+  margin: -4px -8px -4px;
 }
 </style>
