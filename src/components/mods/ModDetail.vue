@@ -6,6 +6,7 @@ import { computed, ref, watch } from "vue";
 import { MButton, MEmpty, MIcon, MIconButton, MProgress, MSkeleton, MTag, message } from "@/ui";
 import { openImageViewer } from "@/ui/viewer";
 import ModConfig from "./ModConfig.vue";
+import DetailTabs, { type DetailTab } from "@/components/DetailTabs.vue";
 import type { WebModInfo, WebModInfoLite } from "@/api/types";
 import { t } from "@/i18n";
 import { bbcodeToHtml } from "@/shared/bbcode";
@@ -52,6 +53,22 @@ const description = computed(() => bbcodeToHtml(m.value?.Description));
 
 const configCount = computed(() => full.value?.ConfigurationOptions?.filter(o => o.Type === "Option").length ?? 0);
 
+// 子标签: 描述, 配置项. 换了模组回到描述
+const tab = ref("description");
+const tabsRef = ref<InstanceType<typeof DetailTabs>>();
+watch(
+  () => m.value?.WorkshopId,
+  (id, before) => {
+    if (id === before) return;
+    tab.value = "description";
+    tabsRef.value?.reset();
+  },
+);
+const tabs = computed<DetailTab[]>(() => [
+  { key: "description", label: t("detail.description") },
+  { key: "config", label: t("mods.config"), count: full.value ? configCount.value : undefined },
+]);
+
 function openWorkshop() {
   window.open(workshopUrl.value, "_blank", "noopener");
 }
@@ -94,7 +111,7 @@ const markLoaded = (e: Event) => (e.target as HTMLElement).classList.add("loaded
     </header>
 
     <div v-if="m" class="body">
-      <!-- 左栏: 预览图, 统计, 信息, 标签, 描述; 右栏: 配置项. 窄时上下排列 -->
+      <!-- 左栏: 预览图, 统计, 信息, 标签; 右栏子标签: 描述, 配置项. 窄时上下排列 -->
       <div class="side">
         <!-- 预览图 -->
         <div v-if="images.length" class="gallery">
@@ -162,30 +179,31 @@ const markLoaded = (e: Event) => (e.target as HTMLElement).classList.add("loaded
             <MTag v-for="tag in tags" :key="tag">{{ tag }}</MTag>
           </div>
         </template>
-
-        <h3 class="section-title">{{ t("detail.description") }}</h3>
-        <div class="m3-group">
-          <div class="description-box">
-            <!-- bbcodeToHtml 先转义全部文字, 只生成固定的标签, 可以放心用 v-html -->
-            <!-- 图片的 load/error 事件不冒泡, 用捕获阶段在这里统一标记 (加载失败的也不再占高度) -->
-            <div
-              v-if="m.Description"
-              class="description"
-              @load.capture="markLoaded"
-              @error.capture="markLoaded"
-              v-html="description"
-            />
-            <div v-else class="description empty">{{ t("detail.noDescription") }}</div>
-          </div>
-        </div>
       </div>
       <div class="main">
-        <h3 class="section-title">
-          {{ t("mods.config") }}<span v-if="full" class="count tabular">{{ configCount }}</span>
-        </h3>
-        <ModConfig v-if="full?.ConfigurationOptions?.length" :options="full.ConfigurationOptions" />
-        <MSkeleton v-else-if="loading" height="160px" class="gallery-skeleton" />
-        <MEmpty v-else icon="tune" :description="t('mods.noConfig')" />
+        <DetailTabs ref="tabsRef" v-model="tab" :tabs="tabs">
+          <template #description>
+            <div class="m3-group">
+              <div>
+                <!-- bbcodeToHtml 先转义全部文字, 只生成固定的标签, 可以放心用 v-html -->
+                <!-- 图片的 load/error 事件不冒泡, 用捕获阶段在这里统一标记 (加载失败的也不再占高度) -->
+                <div
+                  v-if="m.Description"
+                  class="description"
+                  @load.capture="markLoaded"
+                  @error.capture="markLoaded"
+                  v-html="description"
+                />
+                <div v-else class="description empty">{{ t("detail.noDescription") }}</div>
+              </div>
+            </div>
+          </template>
+          <template #config>
+            <ModConfig v-if="full?.ConfigurationOptions?.length" :options="full.ConfigurationOptions" />
+            <MSkeleton v-else-if="loading" height="160px" class="config-skeleton" />
+            <MEmpty v-else icon="tune" :description="t('mods.noConfig')" />
+          </template>
+        </DetailTabs>
       </div>
     </div>
 
@@ -221,6 +239,9 @@ const markLoaded = (e: Event) => (e.target as HTMLElement).classList.add("loaded
   }
   .body {
     grid-template-columns: 360px minmax(0, 1fr);
+  }
+  .main > .detail-tabs > :deep(.bar) {
+    margin-top: 8px;
   }
 }
 .head {
@@ -322,6 +343,9 @@ const markLoaded = (e: Event) => (e.target as HTMLElement).classList.add("loaded
   margin-top: 8px;
   border-radius: var(--md-sys-shape-corner-large);
 }
+.config-skeleton {
+  border-radius: var(--md-sys-shape-corner-large);
+}
 
 .stats {
   display: grid;
@@ -392,9 +416,6 @@ const markLoaded = (e: Event) => (e.target as HTMLElement).classList.add("loaded
 
 .description.empty {
   color: var(--md-sys-color-on-surface-variant);
-}
-.description-box {
-  position: relative;
 }
 .description {
   overflow-wrap: anywhere;

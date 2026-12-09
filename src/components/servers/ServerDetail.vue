@@ -51,7 +51,7 @@ const isMatch = (p: DstPlayer) => {
   const k = props.playerKeyword?.trim().toLowerCase();
   return !!k && !!p.Name?.toLowerCase().includes(k);
 };
-// 子标签: 玩家, 模组, 世界, 人数变化. 换了服务器回到玩家
+// 子标签: 玩家, 模组, 世界层级, 世界设置, 人数变化. 换了服务器回到玩家
 const tab = ref("players");
 const tabsRef = ref<InstanceType<typeof DetailTabs>>();
 watch(
@@ -65,7 +65,8 @@ watch(
 const tabs = computed<DetailTab[]>(() => [
   { key: "players", label: t("detail.players"), count: s.value?.Players?.length ?? s.value?.Connected ?? 0 },
   { key: "mods", label: t("detail.mods"), count: s.value?.ModsInfo?.length ?? (s.value?.IsMods ? undefined : 0) },
-  { key: "worlds", label: t("detail.worlds"), count: worlds.value.length },
+  { key: "shards", label: t("detail.shards"), count: worlds.value.length },
+  { key: "worldSettings", label: t("detail.worldSettings") },
   { key: "history", label: t("detail.history") },
 ]);
 
@@ -189,7 +190,7 @@ const initial = (name?: string) => (name ? ([...new Intl.Segmenter().segment(nam
       <MProgress v-if="loading" indeterminate :height="3" class="head-progress" />
     </header>
 
-    <!-- 左栏: 直连, 统计, 描述, 标签; 右栏子标签: 玩家, 模组, 世界, 人数变化. 窄时上下排列 -->
+    <!-- 左栏: 直连, 统计, 描述, 标签; 右栏子标签: 玩家, 模组, 世界层级, 世界设置, 人数变化. 窄时上下排列 -->
     <div v-if="s" class="body">
       <div class="side">
         <button type="button" class="connect" @click="copyConnect">
@@ -319,12 +320,7 @@ const initial = (name?: string) => (name ? ([...new Intl.Segmenter().segment(nam
             </div>
             <MEmpty v-else icon="extension_off" :description="t('detail.noMods')" />
           </template>
-          <template #worlds>
-            <!-- 世界设置在前: 多层世界的服务器有几十个分片, 设置放后面要滚很久 -->
-            <WorldSettings :worlds="s.WorldGen" :loading="loading" />
-            <h3 class="section-title">
-              {{ t("detail.shards") }}<span class="count tabular">{{ worlds.length }}</span>
-            </h3>
+          <template #shards>
             <div class="cards">
               <div v-for="w in worlds" :key="w.id" class="row">
                 <MIcon :name="w.master ? 'public' : 'landscape'" :size="20" class="row-icon" />
@@ -335,6 +331,9 @@ const initial = (name?: string) => (name ? ([...new Intl.Segmenter().segment(nam
                 </div>
               </div>
             </div>
+          </template>
+          <template #worldSettings>
+            <WorldSettings :worlds="s.WorldGen" :loading="loading" />
           </template>
           <template #history>
             <div class="m3-group">
