@@ -14,6 +14,7 @@ import WorldSettings from "./WorldSettings.vue";
 import DetailTabs, { type DetailTab } from "@/components/DetailTabs.vue";
 import type { DstModInfo, DstPlayer, DstServerDetailed } from "@/api/types";
 import { t, tGame } from "@/i18n";
+import { useStickyColumns } from "@/shared/stickyColumns";
 import {
   connectCode,
   isLegacyVersion,
@@ -54,6 +55,12 @@ const isMatch = (p: DstPlayer) => {
 // 子标签: 玩家, 模组, 世界层级, 世界设置, 人数变化. 换了服务器回到玩家
 const tab = ref("players");
 const tabsRef = ref<InstanceType<typeof DetailTabs>>();
+
+// 两栏宽屏时, 滚动时较短的一栏停住
+const headRef = ref<HTMLElement>();
+const sideRef = ref<HTMLElement>();
+const mainRef = ref<HTMLElement>();
+useStickyColumns(headRef, [sideRef, mainRef]);
 watch(
   () => s.value?.RowId,
   (id, before) => {
@@ -160,7 +167,7 @@ const initial = (name?: string) => (name ? ([...new Intl.Segmenter().segment(nam
 
 <template>
   <div class="detail">
-    <header class="head">
+    <header ref="headRef" class="head">
       <!-- 左上角是国旗和服务器名, 右边是刷新和关闭 -->
       <div class="head-bar">
         <template v-if="s">
@@ -192,7 +199,7 @@ const initial = (name?: string) => (name ? ([...new Intl.Segmenter().segment(nam
 
     <!-- 左栏: 直连, 统计, 描述, 标签; 右栏子标签: 玩家, 模组, 世界层级, 世界设置, 人数变化. 窄时上下排列 -->
     <div v-if="s" class="body">
-      <div class="side">
+      <div ref="sideRef" class="side">
         <button type="button" class="connect" @click="copyConnect">
           <MIcon name="content_copy" :size="20" />
           <span class="address tabular">{{ s.Address.IP }}:{{ s.Port }}</span>
@@ -269,7 +276,7 @@ const initial = (name?: string) => (name ? ([...new Intl.Segmenter().segment(nam
         </template>
       </div>
 
-      <div class="main">
+      <div ref="mainRef" class="main">
         <DetailTabs ref="tabsRef" v-model="tab" :tabs="tabs">
           <template #players>
             <div v-if="pending(s.Players)" class="cards">
@@ -389,6 +396,13 @@ const initial = (name?: string) => (name ? ([...new Intl.Segmenter().segment(nam
   }
   .body {
     grid-template-columns: 380px minmax(0, 1fr);
+  }
+  /* 两栏都粘性定位, top 由 useStickyColumns 按栏高计算 */
+  .side,
+  .main {
+    position: sticky;
+    top: var(--sticky-top, 0);
+    align-self: start;
   }
   .main > .detail-tabs > :deep(.bar) {
     margin-top: 8px;

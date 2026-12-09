@@ -9,6 +9,7 @@ import ModConfig from "./ModConfig.vue";
 import DetailTabs, { type DetailTab } from "@/components/DetailTabs.vue";
 import type { WebModInfo, WebModInfoLite } from "@/api/types";
 import { t } from "@/i18n";
+import { useStickyColumns } from "@/shared/stickyColumns";
 import { bbcodeToHtml } from "@/shared/bbcode";
 import { compactNumber, formatBytes, formatDate, relativeTime } from "@/shared/format";
 import { steamThumb } from "@/shared/mods";
@@ -56,6 +57,12 @@ const configCount = computed(() => full.value?.ConfigurationOptions?.filter(o =>
 // 子标签: 描述, 配置项. 换了模组回到描述
 const tab = ref("description");
 const tabsRef = ref<InstanceType<typeof DetailTabs>>();
+
+// 两栏宽屏时, 滚动时较短的一栏停住
+const headRef = ref<HTMLElement>();
+const sideRef = ref<HTMLElement>();
+const mainRef = ref<HTMLElement>();
+useStickyColumns(headRef, [sideRef, mainRef]);
 watch(
   () => m.value?.WorkshopId,
   (id, before) => {
@@ -88,7 +95,7 @@ const markLoaded = (e: Event) => (e.target as HTMLElement).classList.add("loaded
 
 <template>
   <div class="detail">
-    <header class="head">
+    <header ref="headRef" class="head">
       <!-- 左上角直接是模组名, 右边是打开创意工坊和关闭 -->
       <div class="head-bar">
         <h2 v-if="m" class="title">{{ m.Name }}</h2>
@@ -112,7 +119,7 @@ const markLoaded = (e: Event) => (e.target as HTMLElement).classList.add("loaded
 
     <div v-if="m" class="body">
       <!-- 左栏: 预览图, 统计, 信息, 标签; 右栏子标签: 描述, 配置项. 窄时上下排列 -->
-      <div class="side">
+      <div ref="sideRef" class="side">
         <!-- 预览图 -->
         <div v-if="images.length" class="gallery">
           <button type="button" class="cover" @click="openImage(0)">
@@ -180,7 +187,7 @@ const markLoaded = (e: Event) => (e.target as HTMLElement).classList.add("loaded
           </div>
         </template>
       </div>
-      <div class="main">
+      <div ref="mainRef" class="main">
         <DetailTabs ref="tabsRef" v-model="tab" :tabs="tabs">
           <template #description>
             <div class="m3-group">
@@ -239,6 +246,13 @@ const markLoaded = (e: Event) => (e.target as HTMLElement).classList.add("loaded
   }
   .body {
     grid-template-columns: 360px minmax(0, 1fr);
+  }
+  /* 两栏都粘性定位, top 由 useStickyColumns 按栏高计算 */
+  .side,
+  .main {
+    position: sticky;
+    top: var(--sticky-top, 0);
+    align-self: start;
   }
   .main > .detail-tabs > :deep(.bar) {
     margin-top: 8px;
