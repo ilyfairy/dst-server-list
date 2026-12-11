@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * 全屏看图. 支持滚轮和按钮缩放, 拖动, 旋转, 原始大小, 左右切换, 下载. toolbar 插槽可以加按钮.
- * 放在浏览器顶层 (popover API), 在对话框里打开也不会被挡住
+ * 用模态 <dialog> 放在浏览器顶层: 在对话框里打开时盖在对话框上面, 点击和按键都先到这里.
+ * 不能用 popover: 模态对话框打开时它外面的元素都不响应点击, 点击会穿透到对话框的遮罩上, 把对话框关掉
  */
 import { t } from "@/i18n";
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
@@ -12,7 +13,7 @@ const props = defineProps<{ items: readonly ViewerItem[] }>();
 const show = defineModel<boolean>("show", { default: false });
 const index = defineModel<number>("index", { default: 0 });
 
-const root = ref<HTMLElement>();
+const root = ref<HTMLDialogElement>();
 const view = reactive({ scale: 1, rotate: 0, x: 0, y: 0, natural: false });
 const current = computed(() => props.items[index.value]);
 watch(index, reset);
@@ -22,11 +23,7 @@ watch(
     reset();
     await nextTick();
     if (open) {
-      try {
-        root.value?.showPopover();
-      } catch {
-        /* 已经打开 */
-      }
+      if (root.value && !root.value.open) root.value.showModal();
       document.addEventListener("keydown", onKey, true);
     } else document.removeEventListener("keydown", onKey, true);
   },
@@ -46,6 +43,8 @@ function step(delta: number) {
 }
 function onKey(e: KeyboardEvent) {
   if (e.key === "Escape") {
+    // 阻止浏览器的关闭请求: 看图窗口这时已经移除, 关闭请求会落到下面的对话框上, 把它也关掉
+    e.preventDefault();
     e.stopPropagation();
     show.value = false;
   } else if (e.key === "ArrowLeft") step(-1);
@@ -84,15 +83,14 @@ defineExpose({ close: () => (show.value = false) });
 </script>
 
 <template>
-  <div
+  <!-- Esc 由 onKey 处理, 不让浏览器自己关 -->
+  <dialog
     v-if="show"
     ref="root"
-    popover="manual"
     class="m-image-viewer"
-    role="dialog"
-    aria-modal="true"
     :aria-label="t('ui.viewImage')"
     @wheel="onWheel"
+    @cancel.prevent
   >
     <div class="stage" @click.self="show = false">
       <img
@@ -133,7 +131,7 @@ defineExpose({ close: () => (show.value = false) });
       <MIconButton icon="download" :label="t('ui.download')" @click="download" />
       <MIconButton icon="close" :label="t('ui.close')" @click="show = false" />
     </div>
-  </div>
+  </dialog>
 </template>
 
 <style scoped>
@@ -151,6 +149,9 @@ defineExpose({ close: () => (show.value = false) });
   color: #fff;
   overflow: hidden;
   animation: m-viewer-in var(--md-sys-motion-spring-default-effects);
+}
+.m-image-viewer::backdrop {
+  background: transparent;
 }
 .stage {
   position: absolute;
